@@ -12,6 +12,10 @@ export function fixJobLocation() {
     btn.setAttribute("role", "button");
     btn.setAttribute("aria-pressed", "false");
 
+    // Fix: Remove target. These act as toggle buttons that update the map in place, so a target attribute doesn't apply.
+
+    btn.removeAttribute("target");
+
     btn.addEventListener("click", function(e) {
 
       mapButton.forEach(function(otherBtn) {
