@@ -4,7 +4,7 @@ import { labelSaveJob } from "../lang.js";
 
 export function fixSaveJobButton() {
 
-  const btnSaveJobs = document.querySelectorAll(".js-save-job-btn");
+  const btnSaveJobs = document.querySelectorAll(".js-save-job-btn, .js-unsave-job-btn");
 
   btnSaveJobs.forEach((btn) => {
 
