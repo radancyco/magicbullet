@@ -455,6 +455,22 @@ document.body.appendChild(magicBullet);{%endhighlight%}</p>
 
 </section>
 
+<h2 id="upgrading-from-legacy-magicbullet">Upgrading From Legacy MagicBullet {% include permalink.html hash="upgrading-from-legacy-magicbullet" %}</h2>
+
+<p>Older career sites load MagicBullet from <code>https://services.tmpwebeng.com/magicbullet/</code>, where a single script tag can also turn on the legacy System Alert, GDPR and CCPA scripts. The new MagicBullet path only loads the accessibility patch, so if any of those legacy scripts are in use, decouple them into their own script tags that point to clientfiles. For example, a site using the System Alert:</p>
+
+{% highlight html %}<script id="radancy-magicbullet" src="https://clientfiles.tmpwebeng.com/shared-libraries/magicbullet/rolling/load.js" type="module"></script>
+
+<script id="radancy-alert" data-alert-message="..." src="https://clientfiles.tmpwebeng.com/shared-libraries/legacy-alert/rolling/load.js"></script>{% endhighlight %}
+
+<p>The GDPR and CCPA scripts work the same way:</p>
+
+{% highlight html %}<script id="radancy-gdpr" data-gdpr-policy-url="..." src="https://clientfiles.tmpwebeng.com/shared-libraries/legacy-gdpr/rolling/load.js"></script>
+
+<script id="radancy-ccpa" data-ccpa-policy-url="..." src="https://clientfiles.tmpwebeng.com/shared-libraries/legacy-ccpa/rolling/load.js"></script>{% endhighlight %}
+
+<p>Move each script's other settings (for example <code>data-alert-message</code> or <code>data-gdpr-policy-url</code>) to its new script tag. When upgrading, the <code>data-a11y</code>, <code>data-alert</code>, <code>data-gdpr</code> and <code>data-ccpa</code> attributes are no longer required.</p>
+
 <h2 id="post-installation">Post-Installation Smoke-Test {% include permalink.html hash="post-installation-smoke-test" %}</h2>
 
 <p>After it has been confirmed that the script is running <em>you must smoke-test your pages to ensure the site's core functionality still works and that there are no visual issues</em>. MagicBullet only addresses issues under the hood that relate to accessibility, but minor issues can occasionally occur. If you are sure that MagicBullet is causing an issue, please reach out to <a href="mailto:{{ site.owner-email }}?Subject=MagicBullet Issue">{{ site.owner-name }}</a>.</p>
