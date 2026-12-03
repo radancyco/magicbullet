@@ -11,9 +11,11 @@
 
   const magicBulletLoader = document.getElementById("radancy-magicbullet");
 
-  // Get hostname so that we can select between QA and Production files.
+  // Get hostname so that we can select between QA and Production files. Uses the document's base URL rather than
+  // location so that tools that serve a copy of the page with a <base> tag (e.g. the WAVE online report) still
+  // resolve to the original site's environment.
 
-  let hostName = location.hostname;
+  let hostName = new URL(document.baseURI).hostname;
 
   // Localhost (any port) loads the QA version too.
 

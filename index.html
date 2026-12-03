@@ -1,6 +1,12 @@
 ---
 changelog:
 
+  - label: Maintenance
+    content: "December 3, 2026: The loader now reads the hostname from the page's base URL (<code>document.baseURI</code>) instead of <code>location</code>, so tools that test a copy of the page, such as WebAIM's WAVE online report, load the same QA or production version as the site itself."
+
+  - label: Bug
+    content: "December 1, 2026: The Save Job button fix now also covers buttons that load already saved (<code>.js-unsave-job-btn</code>), so they get the same label, <code>role='button'</code> and <code>aria-pressed</code> state."
+
   - label: Behavior
     content: "November 30, 2026: Job map Search Nearby buttons (Bus, Metro, Restaurants, etc.) no longer have a <code>target</code> attribute, since they act as toggle buttons."
 
