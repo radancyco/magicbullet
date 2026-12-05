@@ -4,7 +4,7 @@ components:
     desc: "Organize content into expandable and collapsible sections, allowing users to reveal or hide information as needed."
     path: "accordion"
     title: "Accordion"
-    version: "2.9.4" 
+    version: "2.9.5" 
     examples: 
 
       - name: "Default Setup"
@@ -415,7 +415,7 @@ components:
     message: disclosure-use
     path: "disclosure"
     title: "Disclosure"
-    version: "2.5.0"
+    version: "2.5.1"
     examples:
 
       - name: "Default Setup"
@@ -663,7 +663,7 @@ components:
     message: use-accordion
     guidance: a11y-tab-placement
     title: "TabList"
-    version: "2.0.3"
+    version: "2.1.0"
     examples:
 
       - name: "Default Setup"
@@ -677,6 +677,11 @@ components:
       - name: "Enable Anchor"
         id: "enable-anchor"
         note: "In this demo, selecting a tab appends its configured anchor to the URL. Anchors can be useful for tracking interactions and creating links that navigate directly to specific content."
+
+      - name: "Visually Exposed Panels"
+        id: "exposed-panels"
+        customcss: "exposed-panels"
+        a11y: "Unselected panels are inert. They cannot be focused or clicked, are skipped by find in page, and are not available to screen readers or voice control. Because they stay visible, the HTML spec asks that inert content also be visually obscured. Without that, people may try to read or use content that does not respond, such as voice control users saying the name of a link they can see. The reduced opacity and scale signal that these panels are unavailable, so avoid raising the opacity close to full strength. On smaller viewports, unselected panels are not shown."
 
       - name: "Fixed Height"
         id: "fixed-height"
