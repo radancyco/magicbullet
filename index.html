@@ -1,6 +1,9 @@
 ---
 changelog:
 
+  - label: Bug
+    content: "December 7, 2026: The sitewide fixes now re-run only when an element is added to the page, not on text-only changes. Pages with something that updates constantly, such as an autoplaying video player's time display, no longer re-run them every second."
+
   - label: Maintenance
     content: "December 3, 2026: The loader now reads the hostname from the page's base URL (<code>document.baseURI</code>) instead of <code>location</code>, so tools that test a copy of the page, such as WebAIM's WAVE online report, load the same QA or production version as the site itself."
 

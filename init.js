@@ -95,7 +95,23 @@ function observeSitewide() {
 // needed: the callback can't fire again until the timer has run and reconnected the observer. Mutations made while
 // disconnected are still covered, since the run scans the whole page.
 
-const sitewideObserver = new MutationObserver(function() {
+const sitewideObserver = new MutationObserver(function(mutations) {
+
+  // Fix: Ignore text-only changes (e.g. a video player's time display updating every second). Every sitewide fix and
+  // component lookup targets elements, so only re-run when an element is added. Removals are skipped too, since a
+  // removed element has nothing left to fix.
+
+  const elementAdded = mutations.some(function(mutation) {
+
+    return Array.from(mutation.addedNodes).some(function(node) {
+
+      return node.nodeType === Node.ELEMENT_NODE;
+
+    });
+
+  });
+
+  if (!elementAdded) return;
 
   sitewideObserver.disconnect();
 
