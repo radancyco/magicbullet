@@ -11,6 +11,7 @@ export function fixJobLocation() {
 
     btn.setAttribute("role", "button");
     btn.setAttribute("aria-pressed", "false");
+    btn.setAttribute("aria-haspopup", "dialog");
 
     // Fix: Remove target. These act as toggle buttons that update the map in place, so a target attribute doesn't apply.
 
