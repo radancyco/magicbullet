@@ -355,3 +355,9 @@ width: auto !important;
 .keyword-region:not(:has(li)) {
 display: none !important;
 }
+
+/* Fix: Hide the in-page navigation "Back to Nav" link on all sites. It has caused more problems than it solves, and that friction suggests a larger issue with the pattern itself. */
+
+.inPageNav__back-wrapper {
+display: none !important;
+}
