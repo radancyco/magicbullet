@@ -1,6 +1,12 @@
 ---
 changelog:
 
+  - label: Feature
+    content: "December 13, 2026: New patch for Advanced Job Description (AJD) pages (<code>patch/ajd.js</code>). It runs once on page load, since AJD pages are static."
+
+  - label: Bug
+    content: "December 13, 2026: AJD in-page navigation links now get <code>aria-current='true'</code> on the section that is highlighted, following the page's own <code>active</code> class as it changes on click and scroll. If no section is highlighted yet, the first link is current."
+
   - label: Behavior
     content: "December 13, 2026: The search results pagination page input (<code>.pagination-current</code>) now has <code>aria-describedby</code> pointing to the total page count (<code>.pagination-total-pages</code>), so screen reader users hear how many pages there are. The total gets a numbered ID (<code>pagination-total-1</code>, <code>pagination-total-2</code>, etc.) so each pagination on the page stays unique."
 

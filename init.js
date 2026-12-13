@@ -12,6 +12,7 @@ import { runSafely } from "./util/run-safely.js";
 
 import { fixA11y } from "./patch/a11y.js";
 import { fixAdvancedSearchForm } from "./patch/advanced-search-form.js";
+import { fixAJD } from "./patch/ajd.js";
 import { fixAltAttribute } from "./patch/alt-attribute.js";
 import { fixAppliedFilter } from "./patch/applied-filter.js";
 import { fixCookieManagement } from "./patch/cookie-management.js";
@@ -200,6 +201,7 @@ function initStaticPatch() {
 
   runSafely(fixA11y);
   runSafely(fixAdvancedSearchForm);
+  runSafely(fixAJD);
   runSafely(fixCookieManagement);
   runSafely(fixCMS);
   runSafely(fixHeader);
