@@ -18,7 +18,7 @@ export function fixSearchPagination(searchResults) {
 
   const searchResultsPagination = searchResults.querySelectorAll(".pagination");
 
-  searchResultsPagination.forEach((pagination) => {
+  searchResultsPagination.forEach((pagination, index) => {
 
     // Fix: Pagination(s) in Search Results should must have an accName so that they can be distinct amoung other navigational landmarks.
 
@@ -52,7 +52,21 @@ export function fixSearchPagination(searchResults) {
     if (labelInstructions) {
 
       labelInstructions.remove();
-    
+
+    }
+
+    // Fix: The total page count ("/ 15") sits next to the page input but isn't tied to it, so AT users don't hear how many
+    // pages there are. Give it an ID and point the input's aria-describedby at it. The index keeps the ID unique when
+    // there is more than one pagination on the page.
+
+    const paginationCurrent = pagination.querySelector(".pagination-current");
+    const paginationTotal = pagination.querySelector(".pagination-total-pages");
+
+    if (paginationCurrent && paginationTotal) {
+
+      paginationTotal.setAttribute("id", "pagination-total-" + (index + 1));
+      paginationCurrent.setAttribute("aria-describedby", paginationTotal.id);
+
     }
 
     const paginationEvents = () => {
