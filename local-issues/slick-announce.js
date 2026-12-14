@@ -9,8 +9,9 @@
         window.jQuery(carousel).on("afterChange", (event, slick, currentSlide) => {
 
             const activeSlide = slick.$slides[currentSlide];
+            const anncText = activeSlide.querySelector(".a11y-text-carousel-annc");
             const img = activeSlide.querySelector("img");
-            const slideText = img ? (img.alt.trim() ?? "") : (activeSlide.querySelector(".a11y-text-carousel-annc")?.textContent.trim() ?? "");
+            const slideText = (anncText ? anncText.textContent : img?.alt ?? "").replace(/\s+/g, " ").trim();
             const slideNumber = currentSlide + 1;
             const totalSlides = slick.slideCount;
 
