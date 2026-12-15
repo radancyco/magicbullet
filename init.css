@@ -361,3 +361,9 @@ display: none !important;
 .inPageNav__back-wrapper {
 display: none !important;
 }
+
+/* Fix: Bold the language picker link for the page's current language, so the current state isn't conveyed by aria-current alone. */
+
+.lang-picker__link[aria-current="true"] {
+font-weight: bold;
+}
