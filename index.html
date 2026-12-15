@@ -1,6 +1,9 @@
 ---
 changelog:
 
+  - label: Feature
+    content: "December 15, 2026: New patch for cookie notices (<code>patch/cookie-notice.js</code>), run once on page load. The 'Manage Settings' button in both notice types (<code>#system-ialert</code> and <code>#igdpr-alert</code>) now has <code>role='link'</code> and no longer activates with the spacebar, since it takes the user to the cookie settings. Bumped to 4.2.0."
+
   - label: Behavior
     content: "December 15, 2026: The Save Job button fix now only adds <code>aria-label='Save Job'</code> when the button has no name of its own (no text, <code>aria-label</code> or <code>aria-labelledby</code>), such as an icon-only button (UDS-29411). The label was always added so the button's name stayed the same when sites toggled its text between states, but where the visible text differed from the label it failed 2.5.3 Label in Name. Buttons with text now keep their visible text as their accessible name, and any that still toggle their text will be handled case by case. Thanks to Akansha Pandey for flagging this. Bumped to 4.1.2."
 
@@ -400,7 +403,7 @@ changelog:
   - label: Feature
     content: "May 1, 2018: Initial accessibility patch, turned on with <code>data-a11y</code>. Fixes <code>aria-expanded</code> on expandable toggles, missing <code>alt</code>, new window links, Applied Filters ARIA, form markup and positive <code>tabindex</code> in job descriptions."
 
-title: "MagicBullet v4.1.2"
+title: "MagicBullet v4.2.0"
 accordion: true
 tablist: true
 ---
