@@ -2,7 +2,7 @@
 changelog:
 
   - label: Behavior
-    content: "December 15, 2026: The Save Job button fix no longer sets <code>aria-label='Save Job'</code> (UDS-29411). The label was added so the button's name stayed the same when sites toggled its text between states, but where the visible text differed from the label it failed 2.5.3 Label in Name. The button's visible text is now its accessible name, and any buttons that still toggle their text will be handled case by case. Thanks to Akansha Pandey for flagging this. Bumped to 4.1.2."
+    content: "December 15, 2026: The Save Job button fix now only adds <code>aria-label='Save Job'</code> when the button has no name of its own (no text, <code>aria-label</code> or <code>aria-labelledby</code>), such as an icon-only button (UDS-29411). The label was always added so the button's name stayed the same when sites toggled its text between states, but where the visible text differed from the label it failed 2.5.3 Label in Name. Buttons with text now keep their visible text as their accessible name, and any that still toggle their text will be handled case by case. Thanks to Akansha Pandey for flagging this. Bumped to 4.1.2."
 
   - label: Behavior
     content: "December 13, 2026: The in-page navigation 'Back to Nav' link (<code>.inPageNav__back-wrapper</code>) is now hidden on all sites. It caused more problems than it solved. Bumped to 4.1.1."

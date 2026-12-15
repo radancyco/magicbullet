@@ -8,12 +8,17 @@ export function fixSaveJobButton() {
 
   btnSaveJobs.forEach((btn) => {
 
-    // Fix: Custom label needed to override the text toggle that delivery often adds (or removes). Text changes should never be used to convey state.
-    // TODO: Add language support.
+    // Fix: Only add a label when the button has no name of its own (no text, aria-label or aria-labelledby), e.g. an
+    // icon-only button. Always overriding it caused 2.5.3 Label in Name failures where the visible text differed (UDS-29411).
 
-    // Note: Disabled per UDS-29411. See the ticket for details.
+    const hasText = btn.textContent.trim() !== "";
+    const hasLabel = (btn.getAttribute("aria-label") || "").trim() !== "" || btn.hasAttribute("aria-labelledby");
 
-    // btn.setAttribute("aria-label", labelSaveJob);
+    if (!hasText && !hasLabel) {
+
+      btn.setAttribute("aria-label", labelSaveJob);
+
+    }
 
     // Fix: iOS, NVDA bug, state not reading back so need to implicitly add a role of "button" and remove type attribute. Do not remove until support better.
 
