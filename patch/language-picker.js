@@ -4,6 +4,8 @@ import {} from "../lang.js";
 
 export function fixLanguagePicker() {
 
+  const pageLang = (document.documentElement.getAttribute("lang") || "").toLowerCase().split("-")[0];
+
   const languageLinks = document.querySelectorAll(".lang-picker__link, .lang-picker__item a, .lang-picker-2__item a, .language-toggle__link a");
 
   languageLinks.forEach(function(link) {
@@ -11,7 +13,7 @@ export function fixLanguagePicker() {
     // Fix: Each link holds the language's native name and its translated name, which read back together (e.g.
     // "Deutsch Deutsch"). Use the native name as the link's accessible name instead.
 
-    const nativeName = link.querySelector(".lang-picker__native");
+    const nativeName = link.querySelector(".lang-picker__native, .lang-picker-2__native");
     const linkLabel = nativeName ? nativeName.textContent.trim() : "";
 
     if (linkLabel) {
@@ -29,6 +31,23 @@ export function fixLanguagePicker() {
 
       link.setAttribute("lang", linkLang);
       link.setAttribute("hreflang", linkLang);
+
+    }
+
+    // Fix: The link for the language the user is already on just reloads the page. Mark it as current and cancel
+    // its click, but keep it focusable so keyboard users still hear which language they're on.
+    // Note: Only the primary subtag is compared, since <html lang> often includes a region (e.g. "en-US") and
+    // data-lang doesn't.
+
+    if (linkLang && pageLang && linkLang.toLowerCase().split("-")[0] === pageLang) {
+
+      link.setAttribute("aria-current", "true");
+
+      link.addEventListener("click", function(e) {
+
+        e.preventDefault();
+
+      });
 
     }
 
