@@ -2,94 +2,97 @@
 changelog:
 
   - label: Behavior
-    content: "December 13, 2026: The in-page navigation 'Back to Nav' link (<code>.inPageNav__back-wrapper</code>) is now hidden on all sites. It caused more problems than it solved."
+    content: "December 15, 2026: The Save Job button fix no longer sets <code>aria-label='Save Job'</code> (UDS-29411). The label was added so the button's name stayed the same when sites toggled its text between states, but where the visible text differed from the label it failed 2.5.3 Label in Name. The button's visible text is now its accessible name, and any buttons that still toggle their text will be handled case by case. Thanks to Akansha Pandey for flagging this. Bumped to 4.1.2."
+
+  - label: Behavior
+    content: "December 13, 2026: The in-page navigation 'Back to Nav' link (<code>.inPageNav__back-wrapper</code>) is now hidden on all sites. It caused more problems than it solved. Bumped to 4.1.1."
 
   - label: Feature
-    content: "December 13, 2026: New patch for Advanced Job Description (AJD) pages (<code>patch/ajd.js</code>). It runs once on page load, since AJD pages are static."
+    content: "December 13, 2026: New patch for Advanced Job Description (AJD) pages (<code>patch/ajd.js</code>). It runs once on page load, since AJD pages are static. Bumped to 4.1.0."
 
   - label: Bug
-    content: "December 13, 2026: AJD in-page navigation links now get <code>aria-current='true'</code> on the section that is highlighted, following the page's own <code>active</code> class as it changes on click and scroll. If no section is highlighted yet, the first link is current."
+    content: "December 13, 2026: AJD in-page navigation links now get <code>aria-current='true'</code> on the section that is highlighted, following the page's own <code>active</code> class as it changes on click and scroll. If no section is highlighted yet, the first link is current. Bumped to 4.0.9."
 
   - label: Behavior
-    content: "December 13, 2026: The search results pagination page input (<code>.pagination-current</code>) now has <code>aria-describedby</code> pointing to the total page count (<code>.pagination-total-pages</code>), so screen reader users hear how many pages there are. The total gets a numbered ID (<code>pagination-total-1</code>, <code>pagination-total-2</code>, etc.) so each pagination on the page stays unique."
+    content: "December 13, 2026: The search results pagination page input (<code>.pagination-current</code>) now has <code>aria-describedby</code> pointing to the total page count (<code>.pagination-total-pages</code>), so screen reader users hear how many pages there are. The total gets a numbered ID (<code>pagination-total-1</code>, <code>pagination-total-2</code>, etc.) so each pagination on the page stays unique. Bumped to 4.0.8."
 
   - label: Behavior
-    content: "December 7, 2026: Job map Search Nearby buttons (Bus, Metro, Restaurants, etc.) now have <code>aria-haspopup='dialog'</code>."
+    content: "December 7, 2026: Job map Search Nearby buttons (Bus, Metro, Restaurants, etc.) now have <code>aria-haspopup='dialog'</code>. Bumped to 4.0.7."
 
   - label: Bug
-    content: "December 7, 2026: The sitewide fixes now re-run only when an element is added to the page, not on text-only changes. Pages with something that updates constantly, such as an autoplaying video player's time display, no longer re-run them every second."
+    content: "December 7, 2026: The sitewide fixes now re-run only when an element is added to the page, not on text-only changes. Pages with something that updates constantly, such as an autoplaying video player's time display, no longer re-run them every second. Bumped to 4.0.6."
 
   - label: Maintenance
-    content: "December 3, 2026: The loader now reads the hostname from the page's base URL (<code>document.baseURI</code>) instead of <code>location</code>, so tools that test a copy of the page, such as WebAIM's WAVE online report, load the same QA or production version as the site itself."
+    content: "December 3, 2026: The loader now reads the hostname from the page's base URL (<code>document.baseURI</code>) instead of <code>location</code>, so tools that test a copy of the page, such as WebAIM's WAVE online report, load the same QA or production version as the site itself. Bumped to 4.0.5."
 
   - label: Bug
-    content: "December 1, 2026: The Save Job button fix now also covers buttons that load already saved (<code>.js-unsave-job-btn</code>), so they get the same label, <code>role='button'</code> and <code>aria-pressed</code> state."
+    content: "December 1, 2026: The Save Job button fix now also covers buttons that load already saved (<code>.js-unsave-job-btn</code>), so they get the same label, <code>role='button'</code> and <code>aria-pressed</code> state. Bumped to 4.0.4."
 
   - label: Behavior
-    content: "November 30, 2026: Job map Search Nearby buttons (Bus, Metro, Restaurants, etc.) no longer have a <code>target</code> attribute, since they act as toggle buttons."
+    content: "November 30, 2026: Job map Search Nearby buttons (Bus, Metro, Restaurants, etc.) no longer have a <code>target</code> attribute, since they act as toggle buttons. Bumped to 4.0.3."
 
   - label: Maintenance
-    content: "November 23, 2026: The loader now treats <code>searchgreatcareers.com</code> and <code>searchgreatcareers.eu</code> as QA domains."
+    content: "November 23, 2026: The loader now treats <code>searchgreatcareers.com</code> and <code>searchgreatcareers.eu</code> as QA domains. Bumped to 4.0.2."
 
   - label: Bug
-    content: "November 18, 2026: MindReader results lists next to a native <code>select</code> are now skipped, fixing a broken <code>aria-labelledby</code> reference flagged by WAVE."
+    content: "November 18, 2026: MindReader results lists next to a native <code>select</code> are now skipped, fixing a broken <code>aria-labelledby</code> reference flagged by WAVE. Bumped to 4.0.1."
 
   - label: Feature
-    content: "November 12, 2026: On small viewports, the search filters panel is now a modal dialog (<code>role='dialog'</code>, <code>aria-modal</code>, <code>inert</code> background) that closes with Escape or a click outside, with focus starting on the Close button."
+    content: "November 12, 2026: On small viewports, the search filters panel is now a modal dialog (<code>role='dialog'</code>, <code>aria-modal</code>, <code>inert</code> background) that closes with Escape or a click outside, with focus starting on the Close button. Bumped to 4.0.0."
 
   - label: Behavior
-    content: "November 12, 2026: Main content gets <code>tabindex='-1'</code> again so skip links can move focus to it. On large viewports, search filters are a <code>region</code>."
+    content: "November 12, 2026: Main content gets <code>tabindex='-1'</code> again so skip links can move focus to it. On large viewports, search filters are a <code>region</code>. Bumped to 3.10.3."
 
   - label: Maintenance
-    content: "November 11, 2026: Rebuilt the patch as ES modules, with one file per fix in <code>patch/</code> and helpers in <code>util/</code>. Each fix runs inside <code>runSafely()</code>, so one failing fix no longer stops the rest."
+    content: "November 11, 2026: Rebuilt the patch as ES modules, with one file per fix in <code>patch/</code> and helpers in <code>util/</code>. Each fix runs inside <code>runSafely()</code>, so one failing fix no longer stops the rest. Bumped to 3.10.2."
 
   - label: Maintenance
-    content: "November 9, 2026: The language pack is now an ES module (<code>lang.js</code>) imported by each fix, so translated labels are ready before any fix runs."
+    content: "November 9, 2026: The language pack is now an ES module (<code>lang.js</code>) imported by each fix, so translated labels are ready before any fix runs. Bumped to 3.10.1."
 
   - label: Feature
-    content: "November 7, 2026: Search form location errors now have a solid background for contrast and are hidden when empty."
+    content: "November 7, 2026: Search form location errors now have a solid background for contrast and are hidden when empty. Bumped to 3.10.0."
 
   - label: Behavior
-    content: "November 6, 2026: Each component now has its own MutationObserver through <code>observeComponent()</code>, so a change in one component only re-runs that component's fix."
+    content: "November 6, 2026: Each component now has its own MutationObserver through <code>observeComponent()</code>, so a change in one component only re-runs that component's fix. Bumped to 3.9.3."
 
   - label: Bug
-    content: "October 22, 2026: MindReader comboboxes no longer bind duplicate key listeners, job map State and ZIP fields both update the city field, and share link 'opens in new window' text is spaced correctly."
+    content: "October 22, 2026: MindReader comboboxes no longer bind duplicate key listeners, job map State and ZIP fields both update the city field, and share link 'opens in new window' text is spaced correctly. Bumped to 3.9.2."
 
   - label: Bug
-    content: "October 9, 2026: Data form file upload buttons now get <code>type='button'</code>, so pressing them no longer submits the form."
+    content: "October 9, 2026: Data form file upload buttons now get <code>type='button'</code>, so pressing them no longer submits the form. Bumped to 3.9.1."
 
   - label: Feature
-    content: "September 16, 2026: The privacy notice close button gets a translated name, and the notice is labelled by its own heading. Pagination Previous and Next links get <code>role='button'</code> and Spacebar support."
+    content: "September 16, 2026: The privacy notice close button gets a translated name, and the notice is labelled by its own heading. Pagination Previous and Next links get <code>role='button'</code> and Spacebar support. Bumped to 3.9.0."
 
   - label: Feature
-    content: "September 16, 2026: Required job alert fields get <code>required</code>, the empty keyword region is hidden until it has items, and the combobox fix now covers keyword facet inputs."
+    content: "September 16, 2026: Required job alert fields get <code>required</code>, the empty keyword region is hidden until it has items, and the combobox fix now covers keyword facet inputs. Bumped to 3.8.0."
 
   - label: Feature
-    content: "September 1, 2026: Data form placeholders that repeat the field's label are removed, so screen readers no longer read the same text twice."
+    content: "September 1, 2026: Data form placeholders that repeat the field's label are removed, so screen readers no longer read the same text twice. Bumped to 3.7.0."
 
   - label: Feature
-    content: "August 7, 2026: The skip link is offset from the viewport edge, Firefox shows a focus ring on buttons, the search form becomes a <code>search</code> landmark, and the sticky AJD header stops sticking on short viewports."
+    content: "August 7, 2026: The skip link is offset from the viewport edge, Firefox shows a focus ring on buttons, the search form becomes a <code>search</code> landmark, and the sticky AJD header stops sticking on short viewports. Bumped to 3.6.0."
 
   - label: Bug
-    content: "July 28, 2026: The page no longer jumps when MagicBullet updates a component, because the scroll position is saved and restored."
+    content: "July 28, 2026: The page no longer jumps when MagicBullet updates a component, because the scroll position is saved and restored. Bumped to 3.5.1."
 
   - label: Feature
-    content: "July 27, 2026: Keyword search autocomplete gets usage instructions, a labelled popup and an announced suggestion count, and Escape returns focus to the input."
+    content: "July 27, 2026: Keyword search autocomplete gets usage instructions, a labelled popup and an announced suggestion count, and Escape returns focus to the input. Bumped to 3.5.0."
 
   - label: Feature
-    content: "July 21, 2026: A translated 'Loading new results' message is announced when results update, and result counts are now based on actual job links."
+    content: "July 21, 2026: A translated 'Loading new results' message is announced when results update, and result counts are now based on actual job links. Bumped to 3.4.0."
 
   - label: Feature
-    content: "July 15, 2026: Job map Search Nearby buttons (Bus, Metro, Restaurants, etc.) use <code>aria-pressed</code>, the Get Directions address field gets <code>autocomplete='street-address'</code>, and sort order changes are announced."
+    content: "July 15, 2026: Job map Search Nearby buttons (Bus, Metro, Restaurants, etc.) use <code>aria-pressed</code>, the Get Directions address field gets <code>autocomplete='street-address'</code>, and sort order changes are announced. Bumped to 3.3.0."
 
   - label: Bug
-    content: "July 15, 2026: The search results count is now announced once per real change instead of on every DOM update."
+    content: "July 15, 2026: The search results count is now announced once per real change instead of on every DOM update. Bumped to 3.2.1."
 
   - label: Feature
-    content: "June 25, 2026: Links that open in a new window (job descriptions, CMS content, social share) now include translated, visually hidden 'opens in new window' text."
+    content: "June 25, 2026: Links that open in a new window (job descriptions, CMS content, social share) now include translated, visually hidden 'opens in new window' text. Bumped to 3.2.0."
 
   - label: Feature
-    content: "June 24, 2026: Job alert keyword areas now manage focus after a keyword is added or removed, remove links get <code>role='button'</code>, and asterisks only appear on required fields."
+    content: "June 24, 2026: Job alert keyword areas now manage focus after a keyword is added or removed, remove links get <code>role='button'</code>, and asterisks only appear on required fields. Bumped to 3.1.0."
 
   - label: Feature
     content: "June 20, 2026: Language support now added! Switched to three point version and bumped up to 3.0.0"
@@ -397,7 +400,7 @@ changelog:
   - label: Feature
     content: "May 1, 2018: Initial accessibility patch, turned on with <code>data-a11y</code>. Fixes <code>aria-expanded</code> on expandable toggles, missing <code>alt</code>, new window links, Applied Filters ARIA, form markup and positive <code>tabindex</code> in job descriptions."
 
-title: "MagicBullet v3.0.0"
+title: "MagicBullet v4.1.2"
 accordion: true
 tablist: true
 ---

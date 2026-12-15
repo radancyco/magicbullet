@@ -11,7 +11,9 @@ export function fixSaveJobButton() {
     // Fix: Custom label needed to override the text toggle that delivery often adds (or removes). Text changes should never be used to convey state.
     // TODO: Add language support.
 
-    btn.setAttribute("aria-label", labelSaveJob);
+    // Note: Disabled per UDS-29411. See the ticket for details.
+
+    // btn.setAttribute("aria-label", labelSaveJob);
 
     // Fix: iOS, NVDA bug, state not reading back so need to implicitly add a role of "button" and remove type attribute. Do not remove until support better.
 

@@ -42,7 +42,7 @@ import { fixPrivacyNotice } from "./patch/privacy-notice.js";
 // Note: The language pack is imported like any other module (see the patch/ files), so the browser has run it, and
 // every label is set, before this file runs. No loader or callback needed.
 
-console.log("%cMagicBullet%cv3.0.0", "background: #2d2d2d; color: #fff; padding: 6px 10px; border-radius: 16px 0 0 16px; font-weight: 600;" , "background: #6e00ee; color: #fff; padding: 6px 10px; border-radius: 0 16px 16px 0; font-weight: 600;");
+console.log("%cMagicBullet%cv4.1.2", "background: #2d2d2d; color: #fff; padding: 6px 10px; border-radius: 16px 0 0 16px; font-weight: 600;" , "background: #6e00ee; color: #fff; padding: 6px 10px; border-radius: 0 16px 16px 0; font-weight: 600;");
 
 const bodyNode = document.body;
 
