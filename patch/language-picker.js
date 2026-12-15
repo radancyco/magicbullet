@@ -4,7 +4,7 @@ import {} from "../lang.js";
 
 export function fixLanguagePicker() {
 
-  const languageLinks = document.querySelectorAll(".lang-picker__link, .lang-picker__item a, .lang-picker-2__item a");
+  const languageLinks = document.querySelectorAll(".lang-picker__link, .lang-picker__item a, .lang-picker-2__item a, .language-toggle__link a");
 
   languageLinks.forEach(function(link) {
 
