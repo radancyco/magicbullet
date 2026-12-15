@@ -43,9 +43,14 @@ export function fixLanguagePicker() {
 
       link.setAttribute("aria-current", "true");
 
+      // Note: preventDefault() alone isn't enough. TalentBrew's analytics handler for [data-custom-event] is delegated
+      // on document and navigates to the link's URL itself after sending the event, so the click is also kept from
+      // bubbling up to it. That click is no longer tracked, which is fine since nothing happens.
+
       link.addEventListener("click", function(e) {
 
         e.preventDefault();
+        e.stopPropagation();
 
       });
 

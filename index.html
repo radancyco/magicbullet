@@ -2,7 +2,7 @@
 changelog:
 
   - label: Feature
-    content: "December 15, 2026: New patch for the language picker (<code>patch/language-picker.js</code>), run once on page load. Each <code>.lang-picker__link</code> now gets an <code>aria-label</code> from its native language name, <code>.lang-picker__native</code> (so the native and translated names aren't read twice), and <code>lang</code> and <code>hreflang</code> from its <code>data-lang</code>. The link for the page's current language (matched against <code>&lt;html lang&gt;</code>) gets <code>aria-current='true'</code> and its click is cancelled, so it no longer reloads the page. Bumped to 4.4.0."
+    content: "December 15, 2026: New patch for the language picker (<code>patch/language-picker.js</code>), run once on page load. Each <code>.lang-picker__link</code> now gets an <code>aria-label</code> from its native language name, <code>.lang-picker__native</code> (so the native and translated names aren't read twice), and <code>lang</code> and <code>hreflang</code> from its <code>data-lang</code>. The link for the page's current language (matched against <code>&lt;html lang&gt;</code>) gets <code>aria-current='true'</code> and its click is cancelled (including TalentBrew's analytics handler, which navigates on its own), so it no longer reloads the page. Bumped to 4.4.0."
 
   - label: Feature
     content: "December 15, 2026: New patch for the content hub (<code>patch/content-hub.js</code>). When 'See More' or 'Load More' reveals more items, focus now moves to the first new item instead of staying on the button. It covers every hub on the page. Bumped to 4.3.0."
