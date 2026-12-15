@@ -2,6 +2,9 @@
 changelog:
 
   - label: Feature
+    content: "December 15, 2026: New patch for the language picker (<code>patch/language-picker.js</code>), run once on page load. Each <code>.lang-picker__link</code> now gets an <code>aria-label</code> from its native language name, <code>.lang-picker__native</code> (so the native and translated names aren't read twice), and <code>lang</code> and <code>hreflang</code> from its <code>data-lang</code>. Bumped to 4.4.0."
+
+  - label: Feature
     content: "December 15, 2026: New patch for the content hub (<code>patch/content-hub.js</code>). When 'See More' or 'Load More' reveals more items, focus now moves to the first new item instead of staying on the button. It covers every hub on the page. Bumped to 4.3.0."
 
   - label: Feature
@@ -406,7 +409,7 @@ changelog:
   - label: Feature
     content: "May 1, 2018: Initial accessibility patch, turned on with <code>data-a11y</code>. Fixes <code>aria-expanded</code> on expandable toggles, missing <code>alt</code>, new window links, Applied Filters ARIA, form markup and positive <code>tabindex</code> in job descriptions."
 
-title: "MagicBullet v4.3.0"
+title: "MagicBullet v4.4.0"
 accordion: true
 tablist: true
 ---

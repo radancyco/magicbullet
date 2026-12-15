@@ -23,6 +23,7 @@ import { fixDataForm } from "./patch/data-form.js";
 import { fixGlobalDisclosure } from "./patch/global-disclosure.js";
 import { fixIframeElement } from "./patch/iframe-element.js";
 import { fixKeywordSearch } from "./patch/keyword-search.js";
+import { fixLanguagePicker } from "./patch/language-picker.js";
 import { fixInputElements } from "./patch/input-elements.js";
 import { fixMindReaderInput } from "./patch/mind-reader-input.js";
 import { fixMindReaderList } from "./patch/mind-reader-list.js";
@@ -44,7 +45,7 @@ import { fixPrivacyNotice } from "./patch/privacy-notice.js";
 // Note: The language pack is imported like any other module (see the patch/ files), so the browser has run it, and
 // every label is set, before this file runs. No loader or callback needed.
 
-console.log("%cMagicBullet%cv4.3.0", "background: #2d2d2d; color: #fff; padding: 6px 10px; border-radius: 16px 0 0 16px; font-weight: 600;" , "background: #6e00ee; color: #fff; padding: 6px 10px; border-radius: 0 16px 16px 0; font-weight: 600;");
+console.log("%cMagicBullet%cv4.4.0", "background: #2d2d2d; color: #fff; padding: 6px 10px; border-radius: 16px 0 0 16px; font-weight: 600;" , "background: #6e00ee; color: #fff; padding: 6px 10px; border-radius: 0 16px 16px 0; font-weight: 600;");
 
 const bodyNode = document.body;
 
@@ -215,6 +216,7 @@ function initStaticPatch() {
   runSafely(fixJobDescription);
   runSafely(fixJobLocation); 
   runSafely(fixJobMap);
+  runSafely(fixLanguagePicker);
   runSafely(fixSearchForm);
   runSafely(fixSitemap);
   runSafely(fixSocialShare);
