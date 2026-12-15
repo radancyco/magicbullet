@@ -18,6 +18,7 @@ import { fixAppliedFilter } from "./patch/applied-filter.js";
 import { fixCookieManagement } from "./patch/cookie-management.js";
 import { fixCookieNotice } from "./patch/cookie-notice.js";
 import { fixCMS } from "./patch/cms.js";
+import { fixContentHub } from "./patch/content-hub.js";
 import { fixDataForm } from "./patch/data-form.js";
 import { fixGlobalDisclosure } from "./patch/global-disclosure.js";
 import { fixIframeElement } from "./patch/iframe-element.js";
@@ -43,7 +44,7 @@ import { fixPrivacyNotice } from "./patch/privacy-notice.js";
 // Note: The language pack is imported like any other module (see the patch/ files), so the browser has run it, and
 // every label is set, before this file runs. No loader or callback needed.
 
-console.log("%cMagicBullet%cv4.2.0", "background: #2d2d2d; color: #fff; padding: 6px 10px; border-radius: 16px 0 0 16px; font-weight: 600;" , "background: #6e00ee; color: #fff; padding: 6px 10px; border-radius: 0 16px 16px 0; font-weight: 600;");
+console.log("%cMagicBullet%cv4.3.0", "background: #2d2d2d; color: #fff; padding: 6px 10px; border-radius: 16px 0 0 16px; font-weight: 600;" , "background: #6e00ee; color: #fff; padding: 6px 10px; border-radius: 0 16px 16px 0; font-weight: 600;");
 
 const bodyNode = document.body;
 
@@ -161,6 +162,10 @@ function initComponentPatch() {
 
   observeComponent(".search-results-options", fixAppliedFilter);
   observeComponent(".data-form", fixDataForm);
+
+  // Note: The hub fix binds its own click listener and observer once per hub, so it doesn't need a re-run observer.
+
+  observeComponent(".js-hub", fixContentHub, { observe: false });
 
   // Note: Observing the input's form so the fix re-runs if the autocomplete popup is added after load.
   // The popup's own contents are watched by the dedicated keywordObserver inside fixKeywordSearch().
