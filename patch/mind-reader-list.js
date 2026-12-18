@@ -13,14 +13,14 @@ export function fixMindReaderList() {
     const listID = list.getAttribute("id");
     const ariaLabelledBy = listID.replace("-mindreader", "-label");
 
-    // Fix: Skip lists that belong to a native <select>. The platform adds an empty results list after some dropdowns
-    // (e.g. Job Category and Location talent community forms), but nothing ever fills or controls it initially.
-    // fixMindReaderInput() only runs on inputs, so the <select>'s label never gets the "-label" ID, and patching
-    // these lists would leave a listbox with a broken aria-labelledby reference.
+    // Fix: Skip lists whose control isn't one fixMindReaderInput() handles. The platform adds an empty results list
+    // after other fields too, e.g. native <select>s (Job Category and Location talent community forms) and the
+    // keyword input (its suggestions use a separate popup, see fixKeywordSearch()). Those labels never get the
+    // "-label" ID, so patching these lists would leave an empty listbox with a broken aria-labelledby reference.
 
     const control = document.getElementById(listID.replace("-mindreader", ""));
 
-    if (control && control.tagName === "SELECT") return;
+    if (control && !control.matches("input.search-location, input.keyword-category, input.keyword-location, input.keyword-facet")) return;
 
     // Add ARIA attributes to each list
 
